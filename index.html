@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BabelBiomassa | WebGIS AGB per Kecamatan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="merek">
+    <h1>BabelBiomassa</h1>
+    <p>Biomassa, karbon, dan CO2e per kecamatan di Kepulauan Bangka Belitung</p>
+  </div>
+  <div class="kontrol">
+    <input id="cari" list="daftar" placeholder="Cari kecamatan" aria-label="Cari kecamatan">
+    <datalist id="daftar"></datalist>
+    <select id="kab" aria-label="Kabupaten"><option value="">Semua kabupaten/kota</option></select>
+    <button id="ekspor" class="utama">Unduh CSV</button>
+  </div>
+</header>
+
+<div class="grid">
+  <aside class="kolom kiri">
+    <section class="kartu"><h2>Ringkasan wilayah</h2><ul id="total" class="pil"></ul></section>
+    <section class="kartu" id="info" aria-live="polite"></section>
+  </aside>
+
+  <main class="bingkai">
+    <div id="map"></div>
+    <div class="alat">
+      <div id="tabs" class="seg" role="group" aria-label="Indikator">
+        <button data-k="agb_mean" aria-pressed="true">AGB</button>
+        <button data-k="bio_Mg" aria-pressed="false">Biomassa</button>
+        <button data-k="karbon_Mg" aria-pressed="false">Karbon</button>
+        <button data-k="co2e_Mg" aria-pressed="false">CO2e</button>
+      </div>
+      <span id="jumlah" class="chip">Memuat data</span>
+    </div>
+<div id="dasar" class="seg lapis" role="group" aria-label="Peta dasar">
+  <button data-d="satelit" aria-pressed="true">Satelit</button>
+  <button data-d="topo" aria-pressed="false">Topografi</button>
+   </div>
+  </main>
+
+  <aside class="kolom kanan">
+    <section class="kartu"><h2 id="judul">Peringkat</h2><ol id="rank"></ol></section>
+    <section class="kartu"><h2 id="judulKab">Sebaran per kabupaten/kota</h2><div id="kabList"></div><p id="catat"></p></section>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
